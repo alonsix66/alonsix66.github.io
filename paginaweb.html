@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MochiNotes - Mochilas con Bloc de Notas</title>
+    <style>
+        :root {
+            --color-primary: #4a6fa5;
+            --color-secondary: #166088;
+            --color-accent: #ff6b6b;
+            --color-light: #f8f9fa;
+            --color-dark: #343a40;
+            --color-gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: var(--color-dark);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            margin: 2rem 0;
+            gap: 2rem;
+        }
+        
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            margin: 1.5rem 0;
+            color: var(--color-secondary);
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--color-accent);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #ff5252;
+        }
+        
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .feature {
+            flex: 1;
+            min-width: 250px;
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .product {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .product:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-price {
+            font-weight: bold;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+        }
+        
+        .notes-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            margin: 2rem 0;
+        }
+        
+        .notes-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .notes-input {
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .notes-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .notes-list {
+            margin-top: 2rem;
+        }
+        
+        .note-item {
+            background-color: #fff9c4;
+            padding: 1rem;
+            border-left: 4px solid #ffd600;
+            margin-bottom: 1rem;
+            border-radius: 4px;
+            position: relative;
+        }
+        
+        .delete-note {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: none;
+            border: none;
+            color: var(--color-gray);
+            cursor: pointer;
+        }
+        
+        footer {
+            background-color: var(--color-dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+            }
+            
+            .features {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>MochiNotes</h1>
+            <p>Mochilas con bloc de notas integrado para estudiantes y profesionales</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <div class="hero-content">
+                <h2>La mochila perfecta para organizar tus ideas</h2>
+                <p>Nuestras mochilas no solo te ayudan a cargar tus pertenencias, sino que también incluyen un práctico bloc de notas integrado para que nunca pierdas una idea importante.</p>
+                <a href="#products" class="btn">Ver Colección</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Mochila con bloc de notas">
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature">
+                <div class="feature-icon">📝</div>
+                <h3>Bloc de Notas Integrado</h3>
+                <p>Accede rápidamente a tu bloc de notas en un bolsillo especial sin necesidad de buscar en tu mochila.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💧</div>
+                <h3>Resistente al Agua</h3>
+                <p>Materiales de alta calidad que protegen tus pertenencias y tus notas de la lluvia.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎒</div>
+                <h3>Compartimentos Organizados</h3>
+                <p>Múltiples bolsillos y secciones para mantener todo en su lugar de manera ordenada.</p>
+            </div>
+        </section>
+
+        <section id="products">
+            <h2>Nuestra Colección</h2>
+            <div class="products">
+                <div class="product">
+                    <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Mochila Urban Notes">
+                    <div class="product-info">
+                        <h3 class="product-title">Urban Notes</h3>
+                        <p class="product-desc">Mochila urbana con bloc de notas A5 integrado.</p>
+                        <p class="product-price">S/59.99</p>
+                        <a href="#" class="btn">Comprar Ahora</a>
+                    </div>
+                </div>
+                <div class="product">
+                    <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Mochila Trekking Notes">
+                    <div class="product-info">
+                        <h3 class="product-title">Trekking Notes</h3>
+                        <p class="product-desc">Mochila para senderismo con bloc resistente al agua.</p>
+                        <p class="product-price">S/79.90</p>
+                        <a href="#" class="btn">Comprar Ahora</a>
+                    </div>
+                </div>
+                <div class="product">
+                    <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Mochila Student Pro">
+                    <div class="product-info">
+                        <h3 class="product-title">Student Pro</h3>
+                        <p class="product-desc">Mochila para estudiantes con portátil y bloc de notas.</p>
+                        <p class="product-price">S/69.90</p>
+                        <a href="#" class="btn">Comprar Ahora</a>
+                    </div>
+                </div>
+                <div class="product">
+                    <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Mochila Executive Notes">
+                    <div class="product-info">
+                        <h3 class="product-title">Executive Notes</h3>
+                        <p class="product-desc">Mochila ejecutiva con bloc de cuero integrado.</p>
+                        <p class="product-price">S/89.90</p>
+                        <a href="#" class="btn">Comprar Ahora</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="notes-section">
+            <h2>Tu Bloc de Notas Digital</h2>
+            <p>Mientras exploras nuestras mochilas, usa este bloc de notas digital para recordar tus favoritos o apuntar ideas.</p>
+            
+            <div class="notes-container">
+                <textarea class="notes-input" placeholder="Escribe tus notas aquí..."></textarea>
+                <div class="notes-actions">
+                    <button class="btn" id="saveNote">Guardar Nota</button>
+                    <button class="btn" style="background-color: var(--color-gray);" id="clearNotes">Borrar Todo</button>
+                </div>
+            </div>
+            
+            <div class="notes-list" id="notesList">
+                <!-- Las notas se mostrarán aquí -->
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 MochiNotes - Mochilas con Bloc de Notas Integrado</p>
+            <p>Contacto: santiagovaldiviasanchez@gmail.com | Teléfono: +51 918023164</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar notas guardadas al iniciar
+            loadNotes();
+            
+            // Guardar nota
+            document.getElementById('saveNote').addEventListener('click', function() {
+                const noteInput = document.querySelector('.notes-input');
+                const noteText = noteInput.value.trim();
+                
+                if (noteText) {
+                    saveNote(noteText);
+                    noteInput.value = '';
+                }
+            });
+            
+            // Borrar todas las notas
+            document.getElementById('clearNotes').addEventListener('click', function() {
+                if (confirm('¿Estás seguro de que quieres borrar todas las notas?')) {
+                    localStorage.removeItem('mochilaNotes');
+                    document.getElementById('notesList').innerHTML = '';
+                }
+            });
+            
+            function saveNote(text) {
+                // Obtener notas existentes
+                let notes = JSON.parse(localStorage.getItem('mochilaNotes')) || [];
+                
+                // Agregar nueva nota
+                notes.push({
+                    id: Date.now(),
+                    text: text,
+                    date: new Date().toLocaleString()
+                });
+                
+                // Guardar en localStorage
+                localStorage.setItem('mochilaNotes', JSON.stringify(notes));
+                
+                // Actualizar la visualización
+                loadNotes();
+            }
+            
+            function loadNotes() {
+                const notesList = document.getElementById('notesList');
+                const notes = JSON.parse(localStorage.getItem('mochilaNotes')) || [];
+                
+                notesList.innerHTML = '';
+                
+                if (notes.length === 0) {
+                    notesList.innerHTML = '<p>No hay notas guardadas.</p>';
+                    return;
+                }
+                
+                // Mostrar notas en orden inverso (la más reciente primero)
+                notes.reverse().forEach(note => {
+                    const noteElement = document.createElement('div');
+                    noteElement.classList.add('note-item');
+                    noteElement.innerHTML = `
+                        <button class="delete-note" data-id="${note.id}">×</button>
+                        <p>${note.text}</p>
+                        <small>${note.date}</small>
+                    `;
+                    notesList.appendChild(noteElement);
+                });
+                
+                // Agregar event listeners para eliminar notas
+                document.querySelectorAll('.delete-note').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const noteId = parseInt(this.getAttribute('data-id'));
+                        deleteNote(noteId);
+                    });
+                });
+            }
+            
+            function deleteNote(id) {
+                let notes = JSON.parse(localStorage.getItem('mochilaNotes')) || [];
+                
+                // Filtrar la nota a eliminar
+                notes = notes.filter(note => note.id !== id);
+                
+                // Guardar notas actualizadas
+                localStorage.setItem('mochilaNotes', JSON.stringify(notes));
+                
+                // Actualizar la visualización
+                loadNotes();
+            }
+        });
+    </script>
+</body>
+</html>
+
